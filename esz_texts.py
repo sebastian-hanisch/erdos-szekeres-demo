@@ -19,7 +19,7 @@ Die Folgen stammen aus einem **ausgedachten Ankunftsmodell** (alle n! Folgen gle
 SO_FUNKTIONIERT = """
 1. **Stapel fallend füllen.** Ein Container darf nur auf einen Stapel, dessen oberster Container einen größeren Rang hat; in Ankunftsreihenfolge ist ein Stapel eine fallende Teilfolge. Die **Mindestzahl** Stapel, damit alles blockierfrei passt, ist die Länge der längsten **wachsenden** Teilfolge (LIS).
 2. **Kapazität c_W:** die größte Zahl Container, die so in W Stapel passt (der Rest kommt in ein anderes Lager). Die App rechnet sie als **Min-Cost-Fluss**: W knotendisjunkte fallende Ketten mit möglichst vielen Containern; der Fluss liefert auch die Belegung.
-3. **Kontrolle mit der Schensted-Form:** Fügt man die Folge Zahl für Zahl in ein Tableau ein (Zeilenverdrängen), entsteht eine Form. Ihre erste Zeile ist die LIS, die Zeilenzahl die LDS, und **c_W ist die Summe der ersten W Spalten** (Satz von Greene-Kleitman, hier nur nachgerechnet). Der Fluss und die Spaltensumme sind zwei getrennte Rechenwege.
+3. **Kontrolle mit der Schensted-Form:** Fügt man die Folge Zahl für Zahl in ein Tableau ein (Zeilenverdrängen), entsteht eine Form. Ihre erste Zeile ist die LIS, die Zeilenzahl die LDS, und **c_W ist die Summe der ersten W Spalten** (Satz von Greene, hier nur nachgerechnet). Der Fluss und die Spaltensumme sind zwei getrennte Rechenwege.
 4. **Warum das hilft:** Die Form macht aus einer Frage über viele Teilmengen eine Zählung von Zellen. Daraus folgen die Garantie (Experiment 2 und 3), die Falle „Zeilen statt Spalten“ (Kernfrage 3) und eine Kapazitätsgarantie (Experiment 4).
 """
 
@@ -53,7 +53,7 @@ $$c_W(\sigma) = \max\Big\{ \sum_{k=1}^{W} |K_k| \;:\; K_1, \dots, K_W \text{ paa
 
 **Fluss.** Knoten $\mathrm{ein}_i$, $\mathrm{aus}_i$ je Container, Quelle $s$, Senke $t$. Kanten: $s \to \mathrm{ein}_i$ (Kapazität 1, Kosten 0), $\mathrm{ein}_i \to \mathrm{aus}_i$ (Kapazität 1, Kosten $-1$), $\mathrm{aus}_i \to \mathrm{ein}_j$ für $i < j$ und $\sigma_i > \sigma_j$ (Kapazität 1, Kosten 0), $\mathrm{aus}_i \to t$ (Kapazität 1, Kosten 0). Der Fluss hat höchstens $W$ Einheiten; jede Einheit läuft auf einem kürzesten Weg (Bellman-Ford), solange er negative Kosten hat. Die Kosten des Flusses sind $-c_W$.
 
-**Greene-Kleitman (Lehrbuchsatz, hier nur nachgerechnet).**
+**Satz von Greene (Lehrbuchsatz, hier nur nachgerechnet).**
 
 $$c_W(\sigma) = \lambda'_1 + \lambda'_2 + \dots + \lambda'_W$$
 
@@ -75,11 +75,11 @@ Je Form $\lambda$ gibt es genau $(f^\lambda)^2$ Folgen (Schensted-Bijektion), zu
 
 $$c_W(\sigma) \ge \min\Big(n, \frac{W\,n}{\mathrm{LIS}(\sigma)}\Big)$$
 
-Für $W = 1$ ist das Erdős–Szekeres.
+Für $W = 1$ ist das Erdős–Szekeres. Dasselbe folgt ohne die Form: Patience legt $\sigma$ auf $\mathrm{LIS}$ fallende Stapel, und die $W$ vollsten davon enthalten mindestens $W\,n/\mathrm{LIS}$ Container.
 
 **Verweilzeit-Modell.** Container $i$ kommt zur Zeit $i$ an und fährt zur Zeit $i + D\,E_i$ ab, $E_i$ unabhängig exponentialverteilt mit Mittel 1; der Rang ist die Reihenfolge der Abfahrten (Gleichstand nach dem Index). Für $D \to \infty$ ordnet nur $E_i$: alle $n!$ Folgen sind gleich wahrscheinlich.
 
-**Quellen (Stufen nach dem Quellenbericht).** Erdős, Szekeres: *A combinatorial problem in geometry*, Compositio Math. 2 (1935), 463–470: Aussage und Schärfe im Wortlaut gelesen, die Formeln fehlen im Text-Layer. Schensted: *Longest increasing and decreasing subsequences*, Canad. J. Math. 13 (1961), 179–191: Lemma 3 und Sätze 1 und 2 im Wortlaut gelesen (S. 179–185). Aldous, Diaconis: *Longest increasing subsequences: from patience sorting to the Baik-Deift-Johansson theorem*, Bull. AMS 36 (1999), 413–432: Lemma 1 gelesen (S. 413–417). **Greene (1974) und Greene-Kleitman: nicht gelesen** (nur Suchtreffer), der Satz oben steht hier als Lehrbuchsatz mit eigener Nachrechnung. Dilworth und Mirsky nur über die README von """ + NACHBARN["kak"] + """. Die Kapazitätsgarantie ist eine eigene Folgerung, in keiner gelesenen Quelle belegt.
+**Quellen (Stufen nach dem Quellenbericht).** Erdős, Szekeres: *A combinatorial problem in geometry*, Compositio Math. 2 (1935), 463–470: Aussage und Schärfe im Wortlaut gelesen, die Formeln fehlen im Text-Layer. Schensted: *Longest increasing and decreasing subsequences*, Canad. J. Math. 13 (1961), 179–191: Lemma 3 und Sätze 1 und 2 im Wortlaut gelesen (S. 179–185). Aldous, Diaconis: *Longest increasing subsequences: from patience sorting to the Baik-Deift-Johansson theorem*, Bull. AMS 36 (1999), 413–432: Lemma 1 gelesen (S. 413–417). Stanley: *Increasing and decreasing subsequences of permutations and their variants*, arXiv math/0512035: Satz 2, Korollar 3 und die Stelle zum Satz von Greene (Abschnitt 4) gelesen. **Greene (1974) selbst: nicht gelesen;** der Satz oben steht hier als Lehrbuchsatz (nach Stanley) mit eigener Nachrechnung. Dilworth und Mirsky nur über die README von """ + NACHBARN["kak"] + """. Die Kapazitätsgarantie ist eine eigene Folgerung, in keiner gelesenen Quelle belegt.
 """
 
 KERNFRAGE_1_EINLEITUNG = (

@@ -254,7 +254,7 @@ _ausgabe(ev.verdict_falle(ft))
 
 st.markdown("---")
 st.subheader("🔬 Experiment 4: Kapazitätsgarantie und Stapelhöhe")
-st.caption("Garantie (eigene Folgerung aus der Form): in W Stapeln passen mindestens min(n, W·n/LIS) Container. Für W = 1 ist das Erdős–Szekeres.")
+st.caption("Garantie (eigene Folgerung): in W Stapeln passen mindestens min(n, W·n/LIS) Container, denn die Folge passt auf LIS fallende Stapel, und die W vollsten davon enthalten mindestens diesen Anteil. Für W = 1 ist das Erdős–Szekeres.")
 q1, q2 = st.columns(2)
 n_g = q1.slider("Länge n", *bounds("n_g"), key="n_g", help="Alle n! Folgen bis n = 9 sind vorgerechnet.")
 w_g = q2.slider("Stapelzahl W", *bounds("w_g"), key="w_g")

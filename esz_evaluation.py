@@ -328,7 +328,7 @@ def d_wert(d_text: str):
 
 def simuliere_v(n: int, anzahl: int, seed: int, w_max: int = C.W_V_MAX) -> dict:
     """Mittlere Kapazität im Verweilzeit-Modell: für jedes D der Liste dieselben `anzahl` Ziehungen (gemeinsame Zufallszahlen), je Folge die Kapazität
-    c_W = Summe der ersten W Spalten der Form (Greene-Kleitman; gegen den Fluss geprüft in tests/test_oracle_erdos_szekeres.py).
+    c_W = Summe der ersten W Spalten der Form (Satz von Greene; gegen den Fluss geprüft in tests/test_oracle_erdos_szekeres.py).
     Ergebnis je D und W: Mittel von c_W/n, Standardfehler des Mittels, Anteil der Folgen, die ganz passen (LIS <= W); dazu mittlere LIS und LDS."""
     ziehungen = S.ziehungen_v(n, anzahl, seed)
     ergebnis = {}

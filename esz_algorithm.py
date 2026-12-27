@@ -8,7 +8,7 @@ Bei wachsenden Stapeln vertauschen sich die Rollen (Parameter `fallend=False`).
 Rechenwege (der App-Kern ist der Fluss; die Form ist die Kontrolle):
   * `kapazitaet_fluss`: größte Zahl Container, die in W Stapel unbegrenzter Höhe passen, als Min-Cost-Fluss auf dem Vergleichbarkeits-DAG
     (W knotendisjunkte Ketten), liefert auch die Belegung.
-  * `kapazitaet_form`: Summe der ersten W Spalten (fallende Stapel) bzw. Zeilen (wachsende Stapel) der Schensted-Form (Greene-Kleitman).
+  * `kapazitaet_form`: Summe der ersten W Spalten (fallende Stapel) bzw. Zeilen (wachsende Stapel) der Schensted-Form (Satz von Greene).
   * `kapazitaet_hoehe`: Zustandssuche bei begrenzter Stapelhöhe H.
 Die Tests prüfen alle Wege gegeneinander und gegen Aufzählungen (tests/test_oracle_erdos_szekeres.py).
 Reine Standardbibliothek; Brüche exakt (`fractions`)."""
